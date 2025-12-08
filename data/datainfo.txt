@@ -1,0 +1,28 @@
+About Dataset
+About this dataset
+Steam is the leading PC platform for games. Over its many years online, Steam has amassed a plethora of reviews around its games. These reviews represent a great opportunity to break down the satisfaction and dissatisfaction factors around games and genres, as well sentiment over time.
+
+The dataset contains over 6.4 million publicly available reviews in English from Steam Reviews portion of Steam store run by Valve. Each review is described by review text, the id of game it belongs to, review sentiment (positive or negative) and a number of users who thought the review was helpful.
+
+How to use this dataset
+Create a sentiment analysis algorithm to predict score given the review text;
+Explore the sentiment and review topics across games and genres
+
+app_id
+Game ID
+
+
+app_name
+Game Name
+
+
+review_text
+Review text
+
+
+review_score
+Review Sentiment: whether the game the review recommends the game or not.
+
+
+review_votes
+Review vote: whether the review was recommended by another user or not.
