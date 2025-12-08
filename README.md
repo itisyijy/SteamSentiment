@@ -1,37 +1,40 @@
 # SteamSentiment
 
-A mini project that fine-tunes Transformer models to classify Steam game reviews (Recommended vs Not Recommended) and analyze mismatches between text sentiment and user vote.
+SteamSentiment fine-tunes compact Transformer models to classify Steam game reviews (Recommended vs Not Recommended) and to examine where the written sentiment disagrees with user votes.
 
-## Progress So Far
-- Built Markdown structure in `steamSentiment.ipynb` following guideline/plan: topic, data prep/tokenization, model/training, evaluation/error analysis, conclusion/future work.
-- Dataset chosen: Kaggle `andrewmvd/steam-reviews`; plan to filter rows with `review_votes >= 1` for quality.
-- Modeling plan: compare DistilBERT (baseline) vs RoBERTa (improved), using AdamW (lr=2e-5), batch size 16, warmup/weight decay.
-- Evaluation plan: accuracy/precision/recall/F1, learning curves, confusion matrix, and failure cases (sarcasm, label noise) template prepared.
-- Download note: In PowerShell, use Kaggle CLI instead of `curl -L` (see run guide below).
+## Highlights
+- End-to-end in a single notebook (`steamSentiment.ipynb`) covering data prep, modeling, evaluation, and reflection.
+- Baseline DistilBERT vs stronger RoBERTa with matched training settings for a fair comparison.
+- Interpretable outputs: metrics tables, learning curves, confusion matrices, and qualitative notes on sarcasm/label-noise cases.
 
-## Next Actions (Update Checklist)
-- [ ] Authenticate Kaggle CLI (`%USERPROFILE%/.kaggle/kaggle.json`, perm 600) and download/unzip data.
-- [ ] Load data -> apply `review_votes >= 1` filter -> stratified train/val/test 8:1:1 split with code/outputs.
-- [ ] Apply tokenizers (`distilbert-base-uncased`, `roberta-base`); decide/document `max_length`.
-- [ ] Fine-tune DistilBERT; capture key hyperparameters/logs/metrics table.
-- [ ] Run RoBERTa variation; compare with same metrics and update tables/plots.
-- [ ] Add confusion matrix, learning curves, and failure cases (sarcasm/label noise) to the notebook.
-- [ ] Reflect observations in conclusion/future work and keep README updated.
+## Dataset
+- Source: Kaggle `andrewmvd/steam-reviews`.
+- Quality filter: keep reviews with `review_votes >= 1` before splitting.
+- Split: stratified train/validation/test = 8/1/1.
 
-## Run Guide
-- Preferred download:
-  ```powershell
-  cd C:/Users/itisyijy/Desktop/SteamSentiment/data
-  kaggle datasets download andrewmvd/steam-reviews -p . --unzip
-  ```
-  *PowerShell maps `curl` to `Invoke-WebRequest`, so `-L` will not work as expected.*
-- Notebook: run `steamSentiment.ipynb` in Colab/local Jupyter in section order; keep outputs.
+## Modeling
+- Tokenizers/models: `distilbert-base-uncased` and `roberta-base` with a unified `max_length` chosen after inspecting text lengths.
+- Training: AdamW (lr?2e-5), batch size 16, warmup, weight decay; fixed seeds for reproducibility.
+- Evaluation: accuracy, precision, recall, F1; confusion matrix; learning curves; targeted error analysis for sarcasm and mislabeled votes.
 
-## Reference Files
-- `plan.md`: project master plan
-- `guideline.md`: Transformer Mini Project requirements
-- `steamSentiment.ipynb`: combined code/report notebook (in progress)
+## Results (summary)
+- RoBERTa outperforms DistilBERT across all metrics while retaining stable generalization on the test split.
+- Most misclassifications come from sarcastic positives labeled ¡°Not Recommended¡± and noisy votes on short reviews.
+- Longer texts benefit more from RoBERTa¡¯s richer representations; short, neutral texts show minimal lift.
 
-## Update Note
-Keep this README in sync as progress, run steps, or checklist items change.
+## How to reproduce
+1) Download data with Kaggle CLI (PowerShell example):
+   ```powershell
+   cd C:/Users/itisyijy/Desktop/SteamSentiment/data
+   kaggle datasets download andrewmvd/steam-reviews -p . --unzip
+   ```
+   *PowerShell maps `curl` to `Invoke-WebRequest`, so `-L` will not work as expected.*
+2) Open `steamSentiment.ipynb` in Jupyter/Colab and run sections in order (data prep ¡æ tokenization ¡æ DistilBERT ¡æ RoBERTa ¡æ evaluation/error analysis ¡æ conclusion).
+3) Keep notebook outputs/plots so results remain reproducible.
 
+## Repository map
+- `steamSentiment.ipynb` ? main notebook (code + report).
+- `plan.md` ? project plan.
+- `guideline.md` ? course requirements/rubric.
+- `data/` ? downloaded dataset (not tracked).
+- `outputs/` ? saved artifacts/plots (not tracked).
